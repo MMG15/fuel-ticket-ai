@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fuel
+      POSTGRES_PASSWORD: fuel_local_only
+      POSTGRES_DB: fuel
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fuel"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://fuel:fuel_local_only@db:5432/fuel
+      # "fake" reads sample labels; set to "claude" and pass ANTHROPIC_API_KEY to use the model
+      EXTRACTOR: ${EXTRACTOR:-fake}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy

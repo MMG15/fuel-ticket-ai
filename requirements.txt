@@ -1,0 +1,8 @@
+anthropic>=2.24
+fastapi>=0.168
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+pydantic>=2.14
+python-multipart>=0.0.9
+pillow>=11.0

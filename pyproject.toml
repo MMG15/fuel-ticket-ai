@@ -1,0 +1,18 @@
+[project]
+name = "fuel-ticket-ai"
+version = "0.1.0"
+description = "Fuel-ticket extraction with Claude vision, Pydantic validation and anomaly alerts"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form"]
